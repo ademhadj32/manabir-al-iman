@@ -72,8 +72,7 @@ input[type=search] { width: 100%; } input::placeholder { color: var(--muted); op
 .top { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
 .top-in { display: flex; align-items: center; gap: 14px; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 1.35rem/1.4 var(--display); color: var(--ink); text-decoration: none; white-space: nowrap; }
-.brand-mark { display: grid; place-items: center; width: 50px; height: 46px; border-radius: 8px; overflow: hidden; } .brand-mark img { width: 72px; max-width: none; }
-[data-theme=dark] .brand-mark { background: #eaf4f3; }
+.brand-mark { flex: none; width: 46px; height: 46px; } .brand-mark img { display: block; width: 100%; height: 100%; }
 .nav { display: flex; gap: 2px; margin-inline: auto; }
 .nav a { color: var(--ink); text-decoration: none; padding: 8px 10px; border-radius: 8px; font-size: .97rem; white-space: nowrap; }
 .nav a:hover { background: var(--wash); } .nav a[aria-current] { color: var(--teal-deep); font-weight: 600; box-shadow: inset 0 -3px var(--gold); border-radius: 8px 8px 0 0; }
@@ -132,8 +131,11 @@ input[type=search] { width: 100%; } input::placeholder { color: var(--muted); op
 .lan.on .lan-b { fill: #c9932a; } .lan.on .lan-r, .lan.on .lan-l { stroke: #a87415; } .lan.on .lan-w { fill: #ffe9a6; } .lan.on .lan-g { opacity: .75; animation: glow 3.2s ease-in-out infinite alternate; } @keyframes glow { to { opacity: .45; } }
 .b-lang { font-weight: 700; font-size: .95rem; }
 @media (max-width: 1180px) { .nav .only-small { display: block; } }
-@media (max-width: 480px) { .b-saved { display: none; } .top-act .ib { width: 40px; } .brand-mark { width: 42px; } }
+@media (max-width: 480px) { .b-saved { display: none; } .top-act .ib { width: 40px; } .brand-mark { width: 40px; height: 40px; } }
 .pick { max-width: 100%; } .pick select { min-width: 0; flex: 0 1 auto; }
 @media (max-width: 480px) { .tools .seg { flex-wrap: wrap; } .tools .seg label { flex: 1 0 auto; } }
 .player button { flex-shrink: 0; }
 .player .ib-main { width: 50px !important; }
+@media (max-width: 860px) { select, input:not([type=radio]):not([type=checkbox]):not([type=range]) { font-size: 16px !important; } }
+@media (max-width: 400px) { .brand { font-size: 1rem; gap: 6px; } .brand-mark { width: 34px !important; height: 34px !important; } .top-act .ib { width: 37px; } .top-in { gap: 2px; } }
+@media (max-width: 340px) { .brand { font-size: .88rem; } .top-act .ib { width: 34px; } }

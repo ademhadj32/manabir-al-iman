@@ -51,7 +51,7 @@
     var here = document.body.dataset.page, h = document.createElement('header');
     h.className = 'top';
     h.innerHTML =
-      '<div class="wrap top-in"><a class="brand" href="' + M.page('index') + '"><span class="brand-mark"><img src="' + M.root + M.t('assets/images/logo.png" alt="" width="50" height="40"></span><span>منابر الإيمان</span></a>', 'assets/images/logo.png" alt="" width="50" height="40"></span><span>Manabir Al-Iman</span></a>') +
+      '<div class="wrap top-in"><a class="brand" href="' + M.page('index') + '"><span class="brand-mark"><img src="' + M.root + M.t('assets/images/logo.svg" alt="" width="46" height="46"></span><span>منابر الإيمان</span></a>', 'assets/images/logo.svg" alt="" width="46" height="46"></span><span>Manabir Al-Iman</span></a>') +
       M.t('<nav class="nav" id="nav" aria-label="القائمة الرئيسية">', '<nav class="nav" id="nav" aria-label="Menu principal">') + M.nav.map(function (n) {
         var on = n[0] === here || ((here === 'surah' || here === 'mushaf') && n[0] === 'quran');
         return '<a href="' + M.page(n[0]) + '"' + (on ? ' aria-current="page"' : '') + '>' + n[1] + '</a>';

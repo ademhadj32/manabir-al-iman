@@ -20,9 +20,11 @@
     return { decl: asin(sin(e) * sin(L)), eqt: eqt };
   }
 
-  /* [angle Fajr, angle Isha, minutes fixes pour Isha] */
+  /* [nom, angle Fajr, angle Isha, minutes fixes pour Isha, minutes ajoutées au Maghrib]
+     Algérie : règle retrouvée à partir du tableau du ministère (Ramadan 1447, 19/02/2026, 61 localités) :
+     Fajr à 18° arrondi à la minute suivante, Maghrib = coucher du soleil arrondi à la minute suivante + 3. */
   var METHODS = {
-    algeria: [M.t('وزارة الشؤون الدينية، الجزائر', 'Ministère des Affaires religieuses, Algérie'), 18, 17], mwl: [M.t('رابطة العالم الإسلامي', 'Ligue islamique mondiale'), 18, 17],
+    algeria: [M.t('وزارة الشؤون الدينية، الجزائر', 'Ministère des Affaires religieuses, Algérie'), 18, 17, 0, 3], mwl: [M.t('رابطة العالم الإسلامي', 'Ligue islamique mondiale'), 18, 17],
     makkah: [M.t('أم القرى، مكة المكرمة', 'Umm al-Qura, La Mecque'), 18.5, 0, 90], egypt: [M.t('الهيئة المصرية العامة للمساحة', 'Autorité égyptienne de topographie'), 19.5, 17.5],
     morocco: [M.t('وزارة الأوقاف، المغرب', 'Ministère des Habous, Maroc'), 19, 17], tunisia: [M.t('تونس', 'Tunis'), 18, 18],
     turkey: [M.t('رئاسة الشؤون الدينية، تركيا', 'Diyanet, Turquie'), 18, 17], france: [M.t('مسلمو فرنسا (12°)', 'Musulmans de France (12°)'), 12, 12],
@@ -68,7 +70,10 @@
     var out = {};
     /* Ajustement personnel, en minutes, pour coller à la mosquée du quartier */
     var adj = M.store.get('adjust', {});
-    for (var j in r) out[j] = Math.round((r[j] + off) * 60) + (adj[j] || 0);
+    for (var j in r) {
+      var x = (r[j] + off) * 60;
+      out[j] = (me[4] && j !== 'sunrise' ? (j === 'maghrib' ? Math.ceil(x) + me[4] : Math.ceil(x - .05)) : Math.round(x)) + (adj[j] || 0);
+    }
     return out;
   }
 

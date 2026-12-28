@@ -33,13 +33,14 @@ Puis ouvrir http://localhost:8124. La langue se change avec le bouton FR / ع.
 - Traduction française : Muhammad Hamidullah.
 - Adhkar : Hisn al-Muslim (hisnmuslim.com). Les sens en français sont des résumés, à faire relire.
 - Hadiths : hadith-api (Nawawi et qudsi).
+- Son des 40 hadiths de Nawawi : Bismillah Hadith, archive.org/details/hadits_10 (CC BY-SA 4.0). Hadiths qudsi et français : voix automatique de l'appareil.
 - Vidéos : YouTube, chargées seulement au clic.
 
 Une connexion est nécessaire la première fois. Les textes lus sont ensuite gardés dans le navigateur.
 
 ## Horaires de prière
 
-Ils sont calculés dans le navigateur, chaque jour, selon la ville et la méthode choisies. Ils peuvent différer d'une ou deux minutes de la mosquée locale : un réglage par prière existe sur la page des horaires.
+Ils sont calculés dans le navigateur, chaque jour, pour les 69 wilayas d'Algérie et 12 autres villes. Pour l'Algérie, le Fajr et le Maghrib ont été comparés au tableau du ministère des Affaires religieuses (19/02/2026) : 61 localités, écart maximal d'une minute. Ils peuvent différer d'une ou deux minutes de la mosquée locale : un réglage par prière existe sur la page des horaires.
 
 ## Données de l'utilisateur
 
