@@ -4,6 +4,15 @@
   function first(p) { return p.name.replace(' عليه السلام', '').replace(/ \(.*/, ''); }
   rail.innerHTML = P.map(function (p, i) { return '<li><a href="#' + p.id + '">' + M.star(i + 1) + '<span>' + first(p) + '</span></a></li>'; }).join('');
 
+  /* Amène la scène à l'écran, puis vérifie qu'elle est bien entière (sauf si le visiteur a bougé la page) */
+  var moved = 0; ['wheel', 'touchmove', 'keydown'].forEach(function (e) { addEventListener(e, function () { moved = job; }, { passive: true }); });
+  function show(id) {
+    var s = M.$('#scene'); s.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(function () { if (id !== job || moved === id) return; var r = s.getBoundingClientRect(); if (r.top < 70 || r.top > innerHeight * .75) s.scrollIntoView({ behavior: 'auto', block: 'center' }); }, 1300);
+  }
+  /* Hors de l'écran, la scène se met en pause */
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { M.$('#scene').classList.toggle('still', !e[e.length - 1].isIntersecting); }).observe(M.$('#scene'));
+
   function open(i, scroll) {
     i = (i + P.length) % P.length; if (i === cur) return;
     cur = i; var p = P[i], id = ++job, prev = P[(i + P.length - 1) % P.length], next = P[(i + 1) % P.length];
@@ -16,7 +25,7 @@
       '<nav class="pn"><a class="btn" href="#' + prev.id + '">' + M.t('السابق: ', 'Précédent : ') + first(prev) + '</a><a class="btn btn-main" href="#' + next.id + '">' + M.t('التالي: ', 'Suivant : ') + first(next) + '</a></nav>';
     M.$$('a', rail).forEach(function (a, n) { n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
     var on = M.$('[aria-current]', rail); rail.scrollTo({ left: on.offsetLeft - rail.clientWidth / 2 + on.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' });
-    if (scroll) M.$('#scene').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    if (scroll) show(id);
     var vb = M.$('.p-verse', box), k = p.key;
     M.loading(vb, M.t('جارٍ تحميل الآية', 'Chargement du verset'));
     M.api.ayah(k[0], k[1]).then(function (r) {

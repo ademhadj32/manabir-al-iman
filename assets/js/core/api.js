@@ -65,6 +65,20 @@
     return out;
   }
 
+  /* Corrections du minutage (assets/data) : mots oubliés ou mal datés par la source, repris de
+     l'autre minutage de Quran.com. {sourate: {verset: [début, "mot.décalage mot.décalage …"]}} */
+  var self = document.currentScript.src, fixes = {};
+  function fixesOf(reciter) {
+    return fixes[reciter] || (fixes[reciter] = fetchJson(self.replace(/js\/core\/api\.js/, 'data/temps-' + reciter + '.json')).catch(function () { delete fixes[reciter]; return {}; }));
+  }
+  function mend(t, fix) {
+    if (!fix) return t;
+    return { url: t.url, v: t.v.map(function (v, i) {
+      var f = fix[i + 1]; if (!f) return v;
+      return [f[0], v[1], f[1].split(' ').map(function (x) { var k = x.split('.'), at = f[0] + +k[1]; return [+k[0], at, at]; })];
+    }) };
+  }
+
   M.api = {
     splitWords: splitWords,
     stripBasmala: stripBasmala,
@@ -99,7 +113,7 @@
     /* Minutage d'une récitation, en millisecondes
        -> {url, v: [[début, fin, [[mot, début, fin], …]], …]} */
     timings: function (reciter, s) {
-      return cached('time.' + reciter + '.' + s, QDC + 'audio/reciters/' + reciter + '/audio_files?chapter=' + s + '&segments=true', function (j) {
+      return Promise.all([cached('time.' + reciter + '.' + s, QDC + 'audio/reciters/' + reciter + '/audio_files?chapter=' + s + '&segments=true', function (j) {
         var f = j.audio_files[0];
         if (!f || f.verse_timings.length !== M.surahs[s - 1].ayahs) throw new Error('minutage incomplet');
         return {
@@ -108,7 +122,7 @@
             return [t.timestamp_from, t.timestamp_to, (t.segments || []).filter(function (x) { return x.length >= 3; })];
           })
         };
-      });
+      }), fixesOf(reciter)]).then(function (r) { return mend(r[0], r[1][s]); });
     },
     /* Une page du mushaf de Médine (glyphes du Complexe du Roi Fahd, une police par page)
        -> [[sourate, verset, mot (0 = numéro du verset), glyphe, ligne], …] et le juz */

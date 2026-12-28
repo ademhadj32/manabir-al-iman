@@ -53,3 +53,7 @@ La page et le verset où il s'est arrêté, les marque-pages, les favoris et la 
 ## Publier avec GitHub Pages
 
 Dans le dépôt : Settings, Pages, Deploy from a branch, `main`, `/ (root)`.
+
+## Le jaune mot par mot
+
+Le minutage vient de Quran.com. `assets/data/temps-<récitateur>.json` corrige les mots que cette source oublie ou date mal, à partir de l'autre minutage publié par Quran.com ; quelques mots sans aucune donnée sont estimés entre leurs voisins.
