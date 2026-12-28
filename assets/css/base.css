@@ -136,3 +136,4 @@ input[type=search] { width: 100%; } input::placeholder { color: var(--muted); op
 .pick { max-width: 100%; } .pick select { min-width: 0; flex: 0 1 auto; }
 @media (max-width: 480px) { .tools .seg { flex-wrap: wrap; } .tools .seg label { flex: 1 0 auto; } }
 .player button { flex-shrink: 0; }
+.player .ib-main { width: 50px !important; }

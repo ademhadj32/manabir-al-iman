@@ -22,7 +22,7 @@ Puis ouvrir http://localhost:8124. La langue se change avec le bouton FR / ع.
 | `assets/js/core/` | Lecteur audio, en-tête, calcul du soleil, lecture du jour, vidéos |
 | `assets/js/data/` | Sourates, récitateurs, villes, prophètes, scènes animées, traductions |
 | `assets/js/pages/` | Un fichier par page |
-| `assets/audio/`, `assets/video/`, `assets/img/` | Médias |
+| `assets/audio/`, `assets/video/`, `assets/images/` | Médias |
 | `ancien-site/` | Le site d'origine, gardé tel quel |
 
 ## Sources
