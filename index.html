@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>منابر الإيمان | القرآن الكريم والأذكار ومواقيت الصلاة</title>
+  <meta name="description" content="اقرأ القرآن واستمع إليه كلمة بكلمة مع التفسير، وتابع مواقيت الصلاة والأذكار والأحاديث وقصص الأنبياء.">
+  <link rel="icon" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Ruwudu:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script src="assets/js/core/store.js"></script>
+</head>
+<body data-page="index">
+  <main id="main">
+    <section class="sky" id="sky">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="arc" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="curve"/></svg>
+        <div id="marks"></div><div id="sun"></div><svg id="moon" viewBox="0 0 48 48"><path/></svg>
+      </div>
+      <svg class="land" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path fill="var(--far)" d="M0 220V168l60-10 70 8 90-18 120 14 80-10 130 12 110-22 140 16 100-8 120 14 130-18 120 12 140-14 110 12 80-8v90z"/>
+        <g fill="var(--ground)">
+          <path d="M0 220v-26h70v-22h50v14h60v-24h44v20h66v-12h40v24h70v-14h50v-18h38v26h60v14h452v-18h52v-18h44v22h60v-26h56v18h64v-12h48v22h70v-16h54v24h102v24z"/>
+          <path d="M352 196V74h-6v-9h6v-9h9v9h9v-9h9v9h9v-9h9v9h9v-9h9v9h9v-9h9v9h6v9h-6v122zM372 56V32h40v24zM370 32q22-24 44 0zM390 8h4v12h-4zM392 4a4 4 0 11-.1 0z"/>
+          <path d="M424 200v-46h40v-8h22v-10h12c0-34 28-52 62-62 34 10 62 28 62 62h12v10h22v8h70v46zM558 58h4v18h-4zM560 44a8 8 0 107 11 6.5 6.5 0 11-7-11z"/>
+        </g>
+        <g id="lamps" fill="#ffd77a">
+          <path d="M378 104v-12a9 9 0 0118 0v12zM378 138v-12a9 9 0 0118 0v12zM386 50v-8a6 6 0 0112 0v8z"/>
+          <path d="M448 200v-20a11 11 0 0122 0v20zM488 200v-20a11 11 0 0122 0v20zM542 200v-32a18 18 0 0136 0v32zM610 200v-20a11 11 0 0122 0v20zM650 200v-20a11 11 0 0122 0v20z"/>
+          <path d="M136 200v-7h7v7zM252 194v-7h7v7zM1030 200v-7h7v7zM1130 196v-7h7v7zM1260 198v-7h7v7zM1420 200v-7h7v7z"/>
+        </g>
+      <rect y="200" width="1600" height="20" fill="var(--ground)"/></svg>
+      <div class="wrap sky-in">
+        <h1>اقرأ باسم ربك الذي خلق</h1>
+        <p class="lead">القرآن الكريم كاملًا، يضيء كل كلمة لحظة تلاوتها.</p>
+        <div class="row"><a class="btn btn-sun" href="pages/mushaf.html" id="go-read">افتح المصحف</a><a class="btn btn-ghost" href="pages/surah.html?s=1">استمع إلى الفاتحة</a></div>
+        <p class="count-down"><span id="next-name"></span><b id="left" dir="ltr"></b></p>
+      </div>
+    </section>
+    <section class="wrap times" aria-label="مواقيت الصلاة اليوم">
+      <ul id="strip" class="strip"></ul>
+      <div class="times-foot"><span id="date"></span><button class="tb" id="to-now" hidden>عُد إلى الوقت الحالي</button>
+        <label>المدينة <select id="city"></select></label><a href="pages/prayer.html">جدول الشهر والقبلة</a></div>
+    </section>
+    <section class="wird" aria-label="القراءة اليومية"><div class="wrap wird-in" id="wird"></div></section>
+    <section class="wrap duo">
+      <div class="verse-box"><h2>آية اليوم</h2><div id="verse"></div></div>
+      <div class="dhikr-box" id="dhikr"></div>
+    </section>
+    <nav class="wrap adk" aria-label="أذكار اليوم والليلة"><a href="pages/adhkar.html?c=morning"><b>أذكار الصباح</b><span>بعد الفجر</span></a><a href="pages/adhkar.html?c=25"><b>بعد الصلاة</b><span>بعد السلام</span></a><a href="pages/adhkar.html?c=evening"><b>أذكار المساء</b><span>من العصر</span></a><a href="pages/adhkar.html?c=28"><b>أذكار النوم</b><span>قبل النوم</span></a></nav>
+    <section class="wrap block"><div class="block-h"><h2>سور تُقرأ كثيرًا</h2><a href="pages/quran.html">كل السور</a></div><ul id="quick" class="suras"></ul></section>
+    <section class="band"><div class="wrap band-in"><h2>حديث اليوم</h2><div id="hadith"></div></div></section>
+    <section class="wrap block doors">
+      <a href="pages/hajj.html"><svg class="door-k" viewBox="0 0 104 104" aria-hidden="true"><path d="M18 84V26l36-6 34 8v52l-34 10z" fill="#16181b"/><path d="M54 20l34 8v52l-34 10z" fill="#26292e"/><path d="M18 36l36-5 34 7v9l-34-7-36 6z" fill="#e2ad39"/><path d="M62 86V56l14 2v24z" fill="#e2ad39"/></svg><span><b>الحج والعمرة</b>خطوة بخطوة، مع خريطة وفيديو وعدّاد للأشواط.</span></a>
+      <a href="pages/prophets.html"><img src="assets/images/prophets.png" alt="" loading="lazy" width="140" height="140"><span><b>قصص الأنبياء</b>مشاهد متحركة وفيديو وآيات واختبار لخمسة وعشرين نبيًا.</span></a>
+      <a href="pages/companions.html"><img src="assets/images/sahaba.png" alt="" loading="lazy" width="140" height="140"><span><b>الصحابة</b>العشرة المبشّرون بالجنة وأهل بيت النبي ﷺ وغيرهم.</span></a>
+      <a href="pages/hadith.html"><img src="assets/images/hadith.png" alt="" loading="lazy" width="140" height="140"><span><b>الأحاديث</b>الأربعون النووية والأربعون القدسية بنصها الكامل.</span></a>
+      <a href="pages/media.html"><img src="assets/images/mushaf.jpg" alt="" loading="lazy" width="96" height="140"><span><b>المرئيات</b>سورة الفاتحة تلاوةً وتفسيرًا بالصوت والصورة.</span></a>
+    </section>
+  </main>
+  <noscript><p style="padding:2rem">يحتاج هذا الموقع إلى تفعيل JavaScript في المتصفح.</p></noscript>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/data/surahs.js"></script>
+  <script src="assets/js/data/reciters.js"></script>
+  <script src="assets/js/core/player.js"></script>
+  <script src="assets/js/data/hisn-index.js"></script>
+  <script src="assets/js/data/prophets.js"></script>
+  <script src="assets/js/data/companions.js"></script>
+  <script src="assets/js/data/people-fr.js"></script>
+  <script src="assets/js/data/pages-fr.js"></script>
+  <script src="assets/js/core/wird.js"></script>
+  <script src="assets/js/data/videos.js"></script>
+  <script src="assets/js/core/video.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/core/sun.js"></script>
+  <script src="assets/js/data/cities.js"></script>
+  <script src="assets/js/core/hadith-text.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior:smooth ;
+}
+header{
+    background-color: azure ;
+    width: 100%;
+    position: fixed;
+    z-index: 999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1px 25px ;
+    color: green;
+    border-bottom: solid 8px;
+   border-color: darkcyan;
+}
+.logo{
+    text-decoration: none;
+    color: black;
+    margin-left: 415px;
+    text-align: left;
+    font-size: 25px;
+    margin-top: 0px;
+    margin-bottom: 20px;
+    
+}
+.rigt{
+    font-size: 18px;
+}
+.logo2{
+    color: green;
+    margin: auto;
+    font-weight: 400;
+    font-size: 2.2em;
+    padding: 0px 1px 1px 1px ;
+}
+
+.navigation a{
+    color: darkcyan;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 400;
+    padding-left: 20px;
+}
+.navigation a:hover {
+    color: darkgreen;
+}
+section{
+    padding: 100px 200px;
+}
+.main{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: url(image/likid.mp4) no-repeat;
+    background-size: cover;
+    background-attachment: fixed;}
+
+    .main h2{
+        color: #fff;
+        font-size: 1.2em;
+        font-weight: 500;
+        margin-left: 150px;
+    }
+    .main h2 span{
+        display: inline block;
+        margin-top: 5px;
+        color: #fff;
+        font-size: 1.2em;
+        font-weight: 600;
+    }
+    .main h3 {
+        color: #fff;
+        font-size: 1.2em;
+        font-weight: 500;
+        letter-spacing: 1px;
+        margin-top: 10px;
+        margin-bottom: 40px; 
+        margin-left: 800px;
+
+    }
+.main-btn{
+   color: #fff;
+   background-color: darkcyan;
+   text-decoration: none;
+   font-size: 1.2em;
+   font-weight: 600px;
+   display: inline-block;
+   padding:0.9375em 2.1875em ;
+   letter-spacing: 1px;
+   border-radius: 15px;
+   margin-bottom: 20px;
+   margin-left: 210px;
+   transition: 0.7s ease;
+}
+.main-btn:hover{
+    background-color: green;
+    
+    transform: scale(1.1);
+
+}
+.social-icons a {
+    color: darkcyan;
+    font-size: 1em;
+    padding-right: 30px;
+    margin-left: 300px;
+}
+.social-icons a:hover{
+    font-size: 1.5em;
+    color: green;
+}
+
+.title {
+    display: flex;
+    justify-content: center;
+    color: darkcyan;
+    font-size: 1.8em ;
+    font-weight: 600;
+    margin-bottom: 25px ;
+    margin-top: 10px;
+}
+.content {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    flex-wrap: wrap;  
+}
+
+.card{
+    background-color: white;
+    width: 10em;
+    min-height: 6em;
+    box-shadow: 0 3px 18px rgba(1 1 1/ 15%);
+    border-radius: 6px;
+    padding: 16px ;
+    margin: 8px;
+    transition: 0.7s ease;
+}
+.card:hover{
+    transform: scale(1.1);
+}
+.icon{
+    color: darkcyan;
+    font-size: 6em;
+    text-align: center;
+}
+.info{
+    text-align: center;
+}
+.info h3{
+    color: darkcyan;
+    font-size: 1em ;
+    font-weight: 600 ;
+    margin: 8px ;
+}
+.project{
+    background-color: black;
+}
+.project .content{
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    flex-wrap: wrap;  
+    background-color: aqua;
+    
+}
+.contact:hover{
+    color: aqua;
+}
+.project-card{
+    background-color: black;
+    border: 1px solid #fff;
+    min-height: 5em;
+    width: 12em;
+    overflow: hidden;
+    border-radius: 10px;
+    margin: 4px;
+    transition: 0.7s ease;
+}
+.project-card:hover{
+    transform: scale(1.5);
+    background-color: gold;
+
+}
+
+.project-category{
+    font-size: 2px;
+    color: black;
+}
+.project-title{
+  
+    font-weight: 6px;
+    font-size: 19px;
+    margin-top: 13px;
+    margin-left: 40px;
+    color: antiquewhite;
+}
+
+    .project-title:hover{
+  
+     color: aqua;
+    
+    }
+.plus-de-details{
+    text-decoration: none;
+    color: green;  
+}
+.plus-de-details:hover{
+    color: red;
+}
+.contact .icon{
+    font-size: 3.5em;
+}
+.contact .info{
+    color: black;
+}
+.contact .info a{
+    font-size: 1em;   
+}
+.footer{
+    background-color: black;
+    color: #fff;
+    padding: 1em;
+    display: flex;
+    justify-content: space-between;
+}
+.footer-title{
+    font-size: 1em;
+    font-weight: 00;
+}
+.adem{
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}
+@media (min-aspect-ratio : 16/9){
+    .adem{
+        width: 100%;
+        height: auto;
+
+    }
+}
+@media (max-aspect-ratio : 16/9){
+    .adem{
+        width: auto;
+        height: 100%;
+        
+    }
+}
+.image29{
+    height: 1000px;
+}
+
+
+

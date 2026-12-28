@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مواقيت الصلاة والقبلة، منابر الإيمان</title>
+  <meta name="description" content="مواقيت الصلاة اليومية والشهرية واتجاه القبلة.">
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Ruwudu:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <script src="../assets/js/core/store.js"></script>
+</head>
+<body data-page="prayer">
+  <main id="main">
+    <div class="wrap page-head"><h1>مواقيت الصلاة</h1><p><span id="date"></span></p></div>
+
+    <div class="wrap">
+      <div class="tools"><label class="pick"><span>المدينة</span><select id="city"></select></label><button class="btn" id="gps">استخدم موقعي</button><label class="pick"><span>طريقة الحساب</span><select id="method"></select></label></div>
+      <p id="next" class="next-line"></p><ul id="today" class="strip strip-lg"></ul>
+      <p class="note">تُحسب المواقيت على جهازك، ولا يُرسل موقعك إلى أي خادم. قد تختلف دقيقة أو دقيقتين عن مسجد حيّك، فاعتمد أذانه.</p>
+      <details class="adj"><summary>اضبط الدقائق على أذان مسجدك</summary><p class="note">تُحسب المواقيت من جديد كل يوم تلقائيًا. إن وجدت فرقًا ثابتًا مع مسجدك فأضف دقيقة أو أنقصها هنا.</p><ul id="adjust"></ul></details>
+      <div class="split"><section><h2 id="month-title"></h2><div class="table-box" tabindex="0" role="region" aria-labelledby="month-title"><table><thead><tr><th scope="col">اليوم</th><th scope="col">الهجري</th><th scope="col">الفجر</th><th scope="col">الشروق</th><th scope="col">الظهر</th><th scope="col">العصر</th><th scope="col">المغرب</th><th scope="col">العشاء</th></tr></thead><tbody id="month"></tbody></table></div></section>
+      <section class="qibla"><h2>اتجاه القبلة</h2><svg viewBox="0 0 220 220" role="img" aria-labelledby="qibla-t"><g id="dial"><circle cx="110" cy="110" r="100" class="dial-c"/><g class="dial-t"><text x="110" y="32">ش</text><text x="110" y="200">ج</text><text x="194" y="116">ق</text><text x="26" y="116">غ</text></g><g id="needle"><path class="needle" d="M110 38l13 72-13-9-13 9z"/><rect x="103" y="44" width="14" height="14" rx="1" class="kaaba"/></g></g><circle cx="110" cy="110" r="5" class="hub"/></svg>
+        <p id="qibla-t"></p><button class="btn" id="compass">شغّل البوصلة</button></section></div>
+    </div>
+  </main>
+  <noscript><p style="padding:2rem">يحتاج هذا الموقع إلى تفعيل JavaScript في المتصفح.</p></noscript>
+  <script src="../assets/js/core/api.js"></script>
+  <script src="../assets/js/data/surahs.js"></script>
+  <script src="../assets/js/data/reciters.js"></script>
+  <script src="../assets/js/core/player.js"></script>
+  <script src="../assets/js/data/hisn-index.js"></script>
+  <script src="../assets/js/data/prophets.js"></script>
+  <script src="../assets/js/data/companions.js"></script>
+  <script src="../assets/js/data/people-fr.js"></script>
+  <script src="../assets/js/data/pages-fr.js"></script>
+  <script src="../assets/js/core/wird.js"></script>
+  <script src="../assets/js/data/videos.js"></script>
+  <script src="../assets/js/core/video.js"></script>
+  <script src="../assets/js/core/layout.js"></script>
+  <script src="../assets/js/core/sun.js"></script>
+  <script src="../assets/js/data/cities.js"></script>
+  <script src="../assets/js/pages/prayer.js"></script>
+</body>
+</html>

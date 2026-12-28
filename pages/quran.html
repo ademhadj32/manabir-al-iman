@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المصحف الشريف، منابر الإيمان</title>
+  <meta name="description" content="فهرس سور القرآن الكريم الـ114 مع البحث في نص الآيات.">
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Ruwudu:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <script src="../assets/js/core/store.js"></script>
+</head>
+<body data-page="quran">
+  <main id="main">
+    <div class="wrap page-head"><h1>المصحف الشريف</h1><p>114 سورة برواية حفص عن عاصم. ابحث باسم السورة أو رقمها أو بكلمة من آية.</p><div class="row"><a class="btn btn-main" href="mushaf.html">افتح المصحف كالكتاب</a><span id="resume" class="row"></span></div></div>
+
+    <div class="wrap">
+      <div class="tools"><label class="field grow"><span class="vh">بحث</span><input type="search" id="q" placeholder="مثال: الكهف، 36، أو «فبأي آلاء»" autocomplete="off"></label><fieldset class="seg"><legend class="vh">نوع السور</legend><label><input type="radio" name="kind" value="all" checked><span>الكل</span></label><label><input type="radio" name="kind" value="mk"><span>مكية</span></label><label><input type="radio" name="kind" value="md"><span>مدنية</span></label><label><input type="radio" name="kind" value="left"><span>لم أتمها</span></label></fieldset>
+        <label class="pick"><span class="vh">الترتيب</span><select id="sort"><option value="n">ترتيب المصحف</option><option value="short">الأقصر أولًا</option></select></label></div>
+      <ul id="grid" class="suras"></ul>
+      <p id="none" class="note" hidden>لا توجد سورة بهذا الاسم. إن كانت الكلمة من آية فستظهر نتائجها أدناه.</p>
+      <section id="found" class="found" aria-live="polite"></section>
+    </div>
+  </main>
+  <noscript><p style="padding:2rem">يحتاج هذا الموقع إلى تفعيل JavaScript في المتصفح.</p></noscript>
+  <script src="../assets/js/core/api.js"></script>
+  <script src="../assets/js/data/surahs.js"></script>
+  <script src="../assets/js/data/reciters.js"></script>
+  <script src="../assets/js/core/player.js"></script>
+  <script src="../assets/js/data/hisn-index.js"></script>
+  <script src="../assets/js/data/prophets.js"></script>
+  <script src="../assets/js/data/companions.js"></script>
+  <script src="../assets/js/data/people-fr.js"></script>
+  <script src="../assets/js/data/pages-fr.js"></script>
+  <script src="../assets/js/core/wird.js"></script>
+  <script src="../assets/js/data/videos.js"></script>
+  <script src="../assets/js/core/video.js"></script>
+  <script src="../assets/js/core/layout.js"></script>
+  <script src="../assets/js/pages/quran.js"></script>
+</body>
+</html>

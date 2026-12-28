@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قراءة السورة، منابر الإيمان</title>
+  <meta name="description" content="قراءة السورة مع تلاوة متزامنة كلمة بكلمة وتفسير وترجمة.">
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Ruwudu:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <script src="../assets/js/core/store.js"></script>
+</head>
+<body data-page="surah">
+  <main id="main">
+    <div class="wrap" id="head"></div>
+    <div class="reader-bar"><div class="wrap reader-tools">
+      <fieldset class="seg"><legend class="vh">طريقة العرض</legend><label><input type="radio" name="mode" value="ayah" checked><span>آية آية</span></label><label><input type="radio" name="mode" value="mushaf"><span>صفحة المصحف</span></label></fieldset>
+      <label class="pick"><span>القارئ</span><select id="reciter"></select></label>
+      <label class="pick"><span>التكرار</span><select id="repeat"><option value="1">بلا تكرار</option><option value="2">مرتين</option><option value="3">3 مرات</option><option value="5">5 مرات</option><option value="10">10 مرات</option><option value="0">بلا توقف</option></select></label>
+      <label class="pick only-ayah"><span>الترجمة</span><select id="tr"><option value="">بلا ترجمة</option><option value="fr">Français</option><option value="en">English</option></select></label>
+      <label class="check only-ayah"><input type="checkbox" id="tafsir"><span>التفسير الميسّر</span></label>
+      <label class="pick"><span class="vh">الانتقال إلى آية</span><select id="jump"></select></label>
+      <span class="sizes"><button class="ib" id="smaller" aria-label="تصغير الخط" title="تصغير الخط">أ−</button><button class="ib" id="bigger" aria-label="تكبير الخط" title="تكبير الخط">أ+</button></span>
+    </div></div>
+    <div class="wrap">
+      <p class="hint">اضغط على أي كلمة لتبدأ التلاوة منها.</p>
+      <div id="text" class="reader"></div>
+      <p id="extra" class="note"></p>
+      <nav id="pn" class="pn" aria-label="التنقل بين السور"></nav>
+    </div>
+  </main>
+  <noscript><p style="padding:2rem">يحتاج هذا الموقع إلى تفعيل JavaScript في المتصفح.</p></noscript>
+  <script src="../assets/js/core/api.js"></script>
+  <script src="../assets/js/data/surahs.js"></script>
+  <script src="../assets/js/data/reciters.js"></script>
+  <script src="../assets/js/core/player.js"></script>
+  <script src="../assets/js/data/hisn-index.js"></script>
+  <script src="../assets/js/data/prophets.js"></script>
+  <script src="../assets/js/data/companions.js"></script>
+  <script src="../assets/js/data/people-fr.js"></script>
+  <script src="../assets/js/data/pages-fr.js"></script>
+  <script src="../assets/js/core/wird.js"></script>
+  <script src="../assets/js/data/videos.js"></script>
+  <script src="../assets/js/core/video.js"></script>
+  <script src="../assets/js/core/layout.js"></script>
+  <script src="../assets/js/pages/surah.js"></script>
+</body>
+</html>
