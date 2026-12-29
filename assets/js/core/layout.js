@@ -55,7 +55,7 @@
       M.t('<nav class="nav" id="nav" aria-label="القائمة الرئيسية">', '<nav class="nav" id="nav" aria-label="Menu principal">') + M.nav.map(function (n) {
         var on = n[0] === here || ((here === 'surah' || here === 'mushaf') && n[0] === 'quran');
         return '<a href="' + M.page(n[0]) + '"' + (on ? ' aria-current="page"' : '') + '>' + n[1] + '</a>';
-      }).join('') + '<a class="only-small" href="' + M.page('saved') + '">' + M.t('المحفوظات', 'Favoris') + '</a></nav><div class="top-act">' +
+      }).join('') + '<a class="only-small" href="' + M.page('saved') + '">' + M.t('المحفوظات', 'Favoris') + '</a><a class="only-small" href="' + M.page('offline') + '">' + M.t('دون إنترنت', 'Sans internet') + '</a></nav><div class="top-act">' +
       M.t('<button class="ib" id="b-search" aria-label="بحث" title="بحث (Ctrl+K)">', '<button class="ib" id="b-search" aria-label="Rechercher" title="Rechercher (Ctrl+K)">') + M.icon('search') + '</button>' +
       '<a class="ib b-saved" href="' + M.page('saved') + M.t('" aria-label="المحفوظات" title="المحفوظات"', '" aria-label="Favoris" title="Favoris"') + (here === 'saved' ? ' aria-current="page"' : '') + '>' + M.icon('save') + '</a>' +
       '<a class="ib b-lang" id="b-lang" lang="' + M.t('fr', 'ar') + '" hreflang="' + M.t('fr', 'ar') + '" title="' + M.t('Français', 'العربية') + '" aria-label="' + M.t('Lire le site en français', 'اقرأ الموقع بالعربية') + '">' + M.t('FR', 'ع') + '</a><button class="ib" id="b-theme"></button>' +
@@ -91,7 +91,7 @@
     f.className = 'foot';
     f.innerHTML =
       M.t('<div class="wrap foot-in"><div><p class="foot-brand">منابر الإيمان</p><p>موقع للقرآن الكريم والأذكار والسيرة، أنشأه<br><bdi>Adem Hadj Abderrahmane</bdi></p></div>', '<div class="wrap foot-in"><div><p class="foot-brand">Manabir Al-Iman</p><p>Le Coran, les adhkar et la vie des prophètes. Site créé par<br><bdi>Adem Hadj Abderrahmane</bdi></p></div>') +
-      M.t('<nav aria-label="روابط الموقع">', '<nav aria-label="Liens du site">') + M.nav.concat([['mushaf', M.t('كتاب المصحف', 'Le mushaf en livre')], ['saved', M.t('المحفوظات', 'Favoris')]]).map(function (n) { return '<a href="' + M.page(n[0]) + '">' + n[1] + '</a>'; }).join('') + '</nav>' +
+      M.t('<nav aria-label="روابط الموقع">', '<nav aria-label="Liens du site">') + M.nav.concat([['mushaf', M.t('كتاب المصحف', 'Le mushaf en livre')], ['saved', M.t('المحفوظات', 'Favoris')], ['offline', M.t('دون إنترنت', 'Sans internet')]]).map(function (n) { return '<a href="' + M.page(n[0]) + '">' + n[1] + '</a>'; }).join('') + '</nav>' +
       M.t('<div class="foot-contact" id="contact"><p class="foot-h">تواصل معنا</p><a href="tel:+213675119743" dir="ltr">+213 675 11 97 43</a><a href="mailto:ademhadj40@gmail.com" dir="ltr">ademhadj40@gmail.com</a>', '<div class="foot-contact" id="contact"><p class="foot-h">Contact</p><a href="tel:+213675119743" dir="ltr">+213 675 11 97 43</a><a href="mailto:ademhadj40@gmail.com" dir="ltr">ademhadj40@gmail.com</a>') +
       M.t('<a href="https://www.instagram.com/adem__hdj/" target="_blank" rel="noopener">إنستغرام</a><a href="https://www.facebook.com/profile.php?id=100073032054924" target="_blank" rel="noopener">فيسبوك</a></div></div>', '<a href="https://www.instagram.com/adem__hdj/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=100073032054924" target="_blank" rel="noopener">Facebook</a></div></div>') +
       M.t('<p class="wrap foot-src">نص القرآن (تنزيل) والتفسير الميسّر: alquran.cloud. صفحات المصحف بخط مجمع الملك فهد لطباعة المصحف الشريف، والتلاوات وتوقيتها: Quran.com. الأحاديث: hadith-api. الأذكار: حصن المسلم.</p>', '<p class="wrap foot-src">Texte du Coran (Tanzil), tafsir et traduction de Muhammad Hamidullah : alquran.cloud. Pages du mushaf : écriture du Complexe du Roi Fahd (Médine), récitations et minutage : Quran.com. Hadiths : hadith-api. Adhkar : Hisn al-Muslim.</p>');
@@ -104,7 +104,7 @@
     var out = M.surahs.map(function (s) {
       return { t: M.t('سورة ', 'Sourate ') + s.name, k: M.normName('سورة ' + s.ar) + ' ' + M.normName(s.ar) + ' sourate ' + M.norm(s.latin) + ' ' + s.latin.toLowerCase().replace(/[^a-z]/g, '') + ' ' + s.n, g: M.t('سورة', 'sourate'), u: M.surahUrl(s.n) };
     });
-    M.nav.concat([['mushaf', M.t('كتاب المصحف', 'Le mushaf en livre')], ['saved', M.t('المحفوظات', 'Favoris')]]).forEach(function (n) { out.push({ t: n[1], k: M.normName(n[1]), g: M.t('صفحة', 'page'), u: M.page(n[0]) }); });
+    M.nav.concat([['mushaf', M.t('كتاب المصحف', 'Le mushaf en livre')], ['saved', M.t('المحفوظات', 'Favoris')], ['offline', M.t('دون إنترنت', 'Sans internet')]]).forEach(function (n) { out.push({ t: n[1], k: M.normName(n[1]), g: M.t('صفحة', 'page'), u: M.page(n[0]) }); });
     (M.prophets || []).forEach(function (p) { out.push({ t: p.name, k: M.normName(p.name), g: M.t('نبي', 'prophète'), u: M.page('prophets') + '#' + p.id }); });
     (M.companions || []).forEach(function (p) { out.push({ t: p.name, k: M.normName(p.name + ' ' + p.title), g: M.t('صحابي', 'compagnon'), u: M.page('companions') + '#' + p.id }); });
     (M.hisnIndex || []).forEach(function (p) { out.push({ t: p[1], k: M.normName(p[1]), g: M.t('أذكار', 'adhkar'), u: M.page('adhkar') + '?c=' + p[0] }); });

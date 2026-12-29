@@ -6,9 +6,9 @@
   var O = { mode: M.store.get('mode', 'ayah'), size: M.store.get('size', 32), tafsir: M.store.get('tafsir', false), tr: M.store.get('tr.' + (M.fr ? 'fr' : 'ar'), M.fr ? 'fr' : '') };
 
   M.$('#head').innerHTML = '<div class="sura-head">' + M.star(S.n) + M.t('<div><h1>سورة ', '<div><h1>Sourate ') + S.name + '</h1><p>' + (S.medinan ? M.t('مدنية', 'Médinoise') : M.t('مكية', 'Mecquoise')) + M.t('، ', ', ') + M.ayahCount(S.ayahs) + M.t('، الجزء ', ', juz ') + S.juz + M.t('، الصفحة ', ', page ') + S.page + '</p></div>' +
-    '<div class="sura-act"><button class="btn btn-main" id="listen">' + M.icon('play') + '<span>' + M.t('استمع وتابع النص', 'Écouter et suivre le texte') + '</span></button><a class="btn" href="' + M.page('mushaf') + '?s=' + s + '">' + M.t('افتحها في الكتاب', 'Ouvrir dans le livre') + '</a><a class="btn" href="' + M.page('hifz') + '?s=' + s + '">' + M.t('احفظها', 'La mémoriser') + '</a><button class="btn" id="done"></button></div></div>';
+    '<div class="sura-act"><button class="btn btn-main" id="listen">' + M.icon('play') + '<span>' + M.t('استمع وتابع النص', 'Écouter et suivre le texte') + '</span></button><a class="btn" href="' + M.page('mushaf') + '?s=' + s + '">' + M.t('افتحها في الكتاب', 'Ouvrir dans le livre') + '</a><a class="btn" href="' + M.page('hifz') + '?s=' + s + '">' + M.t('احفظها', 'La mémoriser') + '</a><button class="btn" id="off"></button><button class="btn" id="done"></button></div></div>';
   M.$('#reciter').innerHTML = M.reciterOptions();
-  M.$('#reciter').onchange = function () { M.player.setReciter(this.value); };
+  M.$('#reciter').onchange = function () { M.player.setReciter(this.value); offBtn(); };
   M.$('#repeat').value = String(M.store.get('repeat', 1));
   M.$('#repeat').onchange = function () { M.store.set('repeat', +this.value); };
   M.$('#tr').value = O.tr;
@@ -24,6 +24,16 @@
   size(0);
   M.$('#jump').innerHTML = M.t('<option value="">الآية</option>', '<option value="">Verset</option>') + Array.from({ length: S.ayahs }, function (_, i) { return '<option>' + (i + 1) + '</option>'; }).join('');
   M.$('#jump').onchange = function () { if (this.value) go(+this.value); this.value = ''; };
+
+  /* Garder la sourate dans l'appareil */
+  var sizes = null;
+  function offBtn() {
+    var b = M.$('#off'), r = M.reciter().id, k = r + ':' + s, st = M.off.state(), on = st.now && st.now.k === k, have = M.off.has(r, s);
+    b.innerHTML = on ? M.t('جارٍ التنزيل ', 'Téléchargement ') + Math.floor(st.now.p * 100) + '%' : have ? M.icon('check') + '<span>' + M.t('متاحة دون إنترنت', 'Disponible sans internet') + '</span>' : M.t('تنزيل', 'Télécharger') + (sizes ? ' (' + M.off.mb(sizes[r][s - 1] * 1e5) + ')' : '');
+    b.onclick = function () { if (on) M.off.cancel(k); else if (have) location.href = M.page('offline'); else M.off.add(M.off.task(r, s, sizes ? sizes[r][s - 1] * 1e5 : 0)); };
+  }
+  offBtn(); document.addEventListener('off', offBtn);
+  M.off.sizes().then(function (z) { sizes = z; offBtn(); }, function () {});
 
   /* Khatma : sourates terminées */
   function doneBtn() {

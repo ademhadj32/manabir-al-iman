@@ -91,6 +91,11 @@
     loops = 0; st.ayah = ayah; word = -1;
     move(from / 1000); aim = from + 1;
   }
+  function away(s) {
+    var L = M.off.who(s);
+    if (navigator.onLine !== false) return M.t('تعذّر تحميل التلاوة. تحقّق من اتصالك بالإنترنت.', 'La récitation n\'a pas pu être chargée. Vérifiez votre connexion.');
+    return L.length ? M.t('دون إنترنت، هذه السورة محمّلة بصوت: ', 'Sans internet, cette sourate est disponible avec : ') + L.map(function (r) { return r.name; }).join(M.t('، ', ', ')) : M.t('هذه السورة غير محمّلة على جهازك.', 'Cette sourate n\'est pas téléchargée dans votre appareil.');
+  }
   function play() { return audio.play().catch(function () { paint(); }); }
 
   /* Charge une sourate et se place sur un verset, un mot ou une seconde précise */
@@ -106,7 +111,7 @@
     audio.pause(); tm = null; word = 0; pending = true; /* tant que le fichier n'est pas placé au bon verset */
     st = { surah: surah, ayah: ayah || 1, reciter: rid, only: only, t: opt.t || 0 }; /* t : position à garder tant que le son n'est pas placé */
     bar.classList.add('busy'); paint(); emit();
-    M.api.timings(rid, surah).then(function (t) {
+    M.api.timings(rid, surah).then(function (t) { return M.off.src(rid, surah, t.url).then(function (u) { return { url: u, v: t.v }; }); }).then(function (t) {
       if (id !== job) return;
       tm = t;
       audio.src = t.url;
@@ -120,7 +125,7 @@
       if (!opt.paused) play();
       save();
     }).catch(function () {
-      if (id === job) { M.toast(M.t('تعذّر تحميل التلاوة. تحقّق من اتصالك بالإنترنت.', 'La récitation n\'a pas pu être chargée. Vérifiez votre connexion.')); M.player.close(); }
+      if (id === job) { M.toast(away(surah)); M.player.close(); }
     });
   }
   function step(d) {
@@ -167,7 +172,7 @@
     if (Date.now() - lastSave > 1500) { lastSave = Date.now(); if (st) save(); }
   });
   audio.addEventListener('error', function () {
-    if (st && audio.getAttribute('src')) { bar.classList.remove('busy'); M.toast(M.t('تعذّر تشغيل التلاوة. تحقّق من الاتصال أو اختر قارئًا آخر.', 'Lecture impossible. Vérifiez la connexion ou choisissez un autre récitateur.')); }
+    if (st && audio.getAttribute('src')) { bar.classList.remove('busy'); M.toast(navigator.onLine === false ? away(st.surah) : M.t('تعذّر تشغيل التلاوة. تحقّق من الاتصال أو اختر قارئًا آخر.', 'Lecture impossible. Vérifiez la connexion ou choisissez un autre récitateur.')); }
   });
   /* Le son n'arrive plus (réseau coupé ou serveur muet) : on rouvre le fichier au même endroit */
   var still = 0, lastAt = -1, tries = 0;
@@ -180,7 +185,7 @@
       pending = true; st.t = to;
       audio.addEventListener('loadedmetadata', function () { if (id !== job) return; pending = false; move(to); sync(); }, { once: true });
     }
-    audio.src = tm.url + '?r=' + tries; audio.playbackRate = M.store.get('rate', 1); play();
+    audio.src = tm.url + (/^blob:/.test(tm.url) ? '' : '?r=' + tries); audio.playbackRate = M.store.get('rate', 1); play();
   }, 1000);
   /* En quittant la page on lâche le fichier : sinon le navigateur fait attendre la page suivante
      qui demande le même son (verrou du cache). Au retour en arrière, on reprend. */

@@ -1,6 +1,9 @@
 /* Traduction des textes fixes des pages : arabe -> français */
 M.pagesFr = {
  "الفهرس": "Index",
+ "دون إنترنت": "Sans internet",
+ "دون إنترنت، منابر الإيمان": "Sans internet, Manabir Al-Iman",
+ "ثبّت الموقع على جهازك، ونزّل ما تريد لتقرأ وتستمع وتراجع أينما كنت.": "Installez le site et téléchargez ce que vous voulez, pour lire, écouter et réviser partout.",
  "حفظ القرآن الكريم": "Mémoriser le Coran",
  "حفظ القرآن، منابر الإيمان": "Mémoriser le Coran, Manabir Al-Iman",
  "استمع إلى المقطع مكرّرًا، ثم أخفِ كلماته شيئًا فشيئًا حتى تقرأه من حفظك.": "Écoutez un passage en boucle, puis cachez ses mots peu à peu jusqu'à le réciter de mémoire.",

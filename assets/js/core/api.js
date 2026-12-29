@@ -85,6 +85,9 @@
     }) };
   }
 
+  /* Sans internet : un verset isolé se lit dans sa sourate, si elle est déjà dans l'appareil */
+  function offline(s, a, e) { return read('surah4.' + s).then(function (d) { if (!d) throw e; return d[a - 1]; }); }
+
   M.api = {
     marks: marksOf,
     splitWords: splitWords,
@@ -145,16 +148,17 @@
       });
     },
     pageOf: function (s, a) {
-      return cached('pageof.' + s + '.' + a, QDC + 'verses/by_key/' + s + ':' + a + '?mushaf=1', function (j) { return j.verse.page_number; });
+      return cached('pageof.' + s + '.' + a, QDC + 'verses/by_key/' + s + ':' + a + '?mushaf=1', function (j) { return j.verse.page_number; }).catch(function (e) { return offline(s, a, e).then(function (v) { return v.page; }); });
     },
+    fontUrl: function (p) { return 'https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p' + p + '.woff2'; },
     pageFont: function (p) {
-      var f = new FontFace('qcf' + p, 'url(https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p' + p + '.woff2)');
+      var f = new FontFace('qcf' + p, 'url(' + M.api.fontUrl(p) + ')');
       return f.load().then(function (x) { document.fonts.add(x); });
     },
     ayah: function (s, a) {
       return cached('ayah2.' + s + '.' + a, AQ + 'ayah/' + s + ':' + a + '/editions/quran-uthmani,ar.muyassar,fr.hamidullah', function (j) {
         return { text: a === 1 ? stripBasmala(j.data[0].text, s) : j.data[0].text, tafsir: j.data[1].text, fr: j.data[2].text };
-      });
+      }).catch(function (e) { return offline(s, a, e).then(function (v) { return { text: v.words.join(' '), tafsir: v.tafsir, fr: v.fr }; }); });
     },
     /* Texte simple de tout le Coran, pour la recherche -> [[sourate, verset, texte], …] */
     fullText: function () {

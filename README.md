@@ -61,3 +61,7 @@ Le minutage vient de Quran.com. `assets/data/temps-<récitateur>.json` corrige l
 ## Voix et texte liés partout
 
 `assets/js/core/voice.js` éclaire le mot prononcé et place la voix sur le mot cliqué (hadiths, adhkar, récits, versets isolés). `assets/data/voix-adhkar.json` et `voix-hadiths.json` donnent le début de chaque mot en centièmes de seconde ; ces temps ont été calculés à partir des enregistrements de hisnmuslim.com et d'archive.org. Les textes sans enregistrement utilisent la voix de l'appareil.
+
+## Sans internet
+
+`sw.js` garde le site dans l'appareil (pages, styles, scripts, polices) ; il est régénéré à chaque version avec la liste des fichiers. `assets/js/core/offline.js` télécharge les sons choisis (sourates par récitateur, adhkar, hadiths) dans la base `manabir-son`, avec reprise après une coupure. `assets/data/tailles.json` donne la taille de chaque sourate, par récitateur, en dixièmes de mégaoctet.

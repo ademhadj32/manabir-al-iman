@@ -90,7 +90,7 @@
   function record(c, w) {
     var my = turn; state('wait');
     /* Le clic doit lancer le son tout de suite : iPhone refuse un démarrage différé */
-    audio.src = SRC[c.type](c.id); audio.load();
+    audio.src = M.off.voiceUrl('v-' + c.type + '-' + c.id) || SRC[c.type](c.id); audio.load();
     var ready = M.api.marks(c.type).then(function (all) { if (my === turn) { c.map = match(c.host, all[c.id] || ''); } }, function () { if (my === turn) c.map = { t: [], from: 0, to: 0 }; });
     var go = function () { if (my !== turn || !c.map || audio.readyState < 1 || c.set) return; c.set = true; if (w || c.map.from) seek(w); audio.muted = false; if (!audio.paused) { state('play'); if (!raf) tick(); } };
     ready.then(go); audio.onloadedmetadata = go;
@@ -157,6 +157,7 @@
   /* Bouton d'écoute posé sur un texte. o : {type,id} ou {lang}, label, onend, reveal() */
   function attach(row, host, o) {
     if (!M.$('.w', host)) wrap(host);
+    if (o.type) M.off.preload('v-' + o.type + '-' + o.id);
     if (o.lang && !voice(o.lang)) { /* la liste des voix arrive parfois après la page */
       if (synth && !o.late) { o.late = true; document.addEventListener('voices', function () { if (row.isConnected) attach(row, host, o); }, { once: true }); }
       return null;
@@ -183,7 +184,7 @@
   window.addEventListener('pagehide', function () { if (synth) synth.cancel(); });
   if (synth) { synth.getVoices(); if (synth.addEventListener) synth.addEventListener('voiceschanged', function () { document.dispatchEvent(new CustomEvent('voices')); }); }
 
-  M.voice = { words: words, wrap: wrap, match: match, attach: attach, stop: stop, has: function (l) { return !!voice(l); }, state: function () { return cur && { key: cur.key, w: cur.w, state: cur.state, time: audio.currentTime, map: cur.map }; } };
+  M.voice = { url: function (type, id) { return SRC[type](id); }, words: words, wrap: wrap, match: match, attach: attach, stop: stop, has: function (l) { return !!voice(l); }, state: function () { return cur && { key: cur.key, w: cur.w, state: cur.state, time: audio.currentTime, map: cur.map }; } };
 
   /* --- Verset isolé, lié au lecteur de sourates --- */
   M.verse = {
