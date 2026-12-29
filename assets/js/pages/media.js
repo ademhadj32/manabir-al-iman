@@ -1,6 +1,7 @@
 (function () {
   var T = M.tafsirFatiha;
-  M.$('#explain').innerHTML = '<p>' + M.esc(T.intro) + '</p><ol>' + T.ayahs.map(function (a, i) { return '<li><p class="q">' + a[0] + ' <span class="mark">\u06dd' + M.arDigits(i + 1) + '</span></p><p>' + M.esc(a[1]) + '</p></li>'; }).join('') + '</ol>';
+  M.$('#explain').innerHTML = '<p>' + M.esc(T.intro) + '</p><ol>' + T.ayahs.map(function (a, i) { return '<li>' + M.verse.html(a[0], 1, i + 1) + '<p class="ex">' + M.esc(a[1]) + '</p><div class="row">' + M.verse.button(1, i + 1) + '<span class="ex-r"></span></div></li>'; }).join('') + '</ol>';
+  M.$$('#explain .ex').forEach(function (x) { M.voice.attach(M.$('.ex-r', x.parentNode), x, { lang: 'ar', label: M.t('استمع إلى الشرح (صوت آلي)', 'Écouter l\'explication (voix automatique)') }); });
   var V = M.videos, lg = M.fr ? 'fr' : 'ar', seen = {};
   function vids(sel, list) { M.$(sel).innerHTML = list.filter(function (v) { var n = !seen[v[0]]; seen[v[0]] = 1; return n; }).map(function (v) { return M.video(v[0], v[1], v[2]); }).join(''); }
   vids('#v-hajj', V.umra[lg].concat(V.hajj[lg])); vids('#v-adhkar', [V.adhkar.morning, V.adhkar.evening]);

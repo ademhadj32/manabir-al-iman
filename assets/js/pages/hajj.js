@@ -35,7 +35,7 @@
     var L = M.rites[kind], c = done(); route();
     M.$$('#kind input').forEach(function (r) { r.checked = r.value === kind; });
     box.innerHTML = '<ol class="rites">' + L.map(function (s, i) {
-      return '<li class="rite" data-i="' + i + '"><button class="rite-h" aria-expanded="false">' + M.star(i + 1) + '<span>' + s.t + '</span></button><div class="rite-b" hidden><ul>' + s.x.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
+      return '<li class="rite" data-i="' + i + '"><button class="rite-h" aria-expanded="false">' + M.star(i + 1) + '<span>' + s.t + '</span></button><div class="rite-b" hidden><ul>' + s.x.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul><div class="row rite-s"></div>' +
         (s.turns ? '<div class="turns" data-t="' + s.id + '"><svg viewBox="0 0 120 120" aria-hidden="true">' + [0, 1, 2, 3, 4, 5, 6].map(function (n) { var a = function (k) { var r = (n * 360 / 7 + k - 90) * Math.PI / 180; return (60 + 50 * Math.cos(r)).toFixed(1) + ' ' + (60 + 50 * Math.sin(r)).toFixed(1); }; return '<path d="M' + a(4) + 'A50 50 0 0 1 ' + a(47) + '"/>'; }).join('') + '<rect x="46" y="46" width="28" height="28" fill="#16181b"/><path d="M46 52h28" style="stroke:#e2ad39;stroke-width:4"/></svg><div><p role="status"></p><button class="btn btn-main" data-do="turn">' + M.t('أتممت شوطًا', 'Un tour de plus') + '</button> <button class="tb" data-do="zero">' + M.t('من جديد', 'Remettre à zéro') + '</button></div></div>' : '') +
         '<div class="rite-v"></div><div class="rite-d"></div><button class="btn" data-do="ok" aria-pressed="' + !!c[s.id] + '">' + M.icon('check') + '<span>' + M.t('أتممت هذه الخطوة', 'Étape faite') + '</span></button></div></li>';
     }).join('') + '</ol>';
@@ -51,16 +51,18 @@
   function open(i, quiet) {
     var L = M.rites[kind], s = L[i], shut = i === at; at = shut ? -1 : i;
     M.$$('.rite', box).forEach(function (li, n) { var on = n === at; M.$('.rite-b', li).hidden = !on; M.$('.rite-h', li).setAttribute('aria-expanded', on); });
-    if (shut) return;
+    M.voice.stop(); if (shut) return;
     move(s.at);
-    var li = M.$$('.rite', box)[i], v = M.$('.rite-v', li), d = M.$('.rite-d', li);
+    var li = M.$$('.rite', box)[i], say = M.$('.rite-s', li); if (!say.firstChild) M.voice.attach(say, M.$('.rite-b ul', li), { lang: M.fr ? 'fr' : 'ar', label: M.t('استمع إلى الشرح (صوت آلي)', 'Écouter l\'explication (voix automatique)') });
+    var v = M.$('.rite-v', li), d = M.$('.rite-d', li);
     if (s.v && !v.firstChild) M.api.ayah(s.v[0], s.v[1]).then(function (r) { v.innerHTML = verse(r, s.v); }, function () {});
     if (s.d && !d.firstChild) M.api.hisn(s.d).then(function (l) {
-      d.innerHTML = '<h4>' + M.t('الدعاء والذكر', 'Invocation (à dire en arabe)') + '</h4>' + l.map(function (x) { return '<p lang="ar" dir="rtl">' + M.esc(x.text.replace(/\(\(|\)\)/g, '').replace(/\s+/g, ' ').trim()) + '</p>'; }).join('') + '<a href="' + M.page('adhkar') + '?c=' + s.d + '">' + M.t('افتحه في الأذكار', 'Ouvrir dans les adhkar') + '</a>';
+      d.innerHTML = '<h4>' + M.t('الدعاء والذكر', 'Invocation (à dire en arabe)') + '</h4>' + l.map(function (x) { return '<p lang="ar" dir="rtl">' + M.esc(x.text.replace(/\(\(|\)\)/g, '').replace(/\s+/g, ' ').trim()) + '</p><div class="row"></div>'; }).join('') + '<a href="' + M.page('adhkar') + '?c=' + s.d + '">' + M.t('افتحه في الأذكار', 'Ouvrir dans les adhkar') + '</a>';
+      M.$$('p', d).forEach(function (t, i) { M.voice.attach(t.nextElementSibling, t, { type: 'dhikr', id: l[i].id, label: M.t('استمع', 'Écouter en arabe') }); });
     }, function () {});
     if (!quiet) li.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   }
-  function verse(r, k) { return '<p class="q">' + r.text + ' <span class="mark">\u06dd' + M.arDigits(k[1]) + '</span></p>' + (M.fr ? '<p class="taf-line">' + M.esc(r.fr) + '</p>' : '') + '<div class="row"><span class="ref">' + M.t('سورة ', 'Sourate ') + M.surahs[k[0] - 1].name + M.t('، الآية ', ', verset ') + k[1] + '</span><button class="btn" data-play="' + k + '">' + M.icon('play') + M.t('استمع', 'Écouter') + '</button></div>'; }
+  function verse(r, k) { return M.verse.html(r.text, k[0], k[1]) + (M.fr ? '<p class="taf-line">' + M.esc(r.fr) + '</p>' : '') + '<div class="row"><span class="ref">' + M.t('سورة ', 'Sourate ') + M.surahs[k[0] - 1].name + M.t('، الآية ', ', verset ') + k[1] + '</span>' + M.verse.button(k[0], k[1]) + '</div>'; }
 
   box.addEventListener('click', function (e) {
     var li = e.target.closest('.rite'), b = e.target.closest('button'); if (!b) return;
@@ -69,7 +71,6 @@
     if (b.dataset.do === 'ok') { var c = done(); c[s.id] = !c[s.id]; M.store.set('rites', c); b.setAttribute('aria-pressed', c[s.id]); marks(); if (c[s.id] && at + 1 < M.rites[kind].length) open(at + 1); }
     if (b.dataset.do === 'turn' || b.dataset.do === 'zero') { var t = M.store.get('turns', {}); t[s.id] = b.dataset.do === 'zero' ? 0 : Math.min(7, (t[s.id] || 0) + 1); M.store.set('turns', t); turns(M.$('.turns', li)); if (navigator.vibrate) navigator.vibrate(20); }
   });
-  document.addEventListener('click', function (e) { var b = e.target.closest('[data-play]'); if (b) { var k = b.dataset.play.split(','); M.player.play(+k[0], +k[1]); } });
   M.$('#kind').onchange = function (e) { kind = e.target.value; history.replaceState(null, '', '#' + kind); draw(); };
   M.$('#wipe').onclick = function () { M.store.set('rites', {}); M.store.set('turns', {}); draw(); M.toast(M.t('بدأت من جديد', 'Remis à zéro')); };
   function li(a) { return a.map(function (x) { return '<li>' + x + '</li>'; }).join(''); }

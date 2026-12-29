@@ -5,6 +5,7 @@
       return '<article class="person" id="' + c.id + '"><h3>' + c.name + '</h3><p class="p-title">' + c.title + '</p><p>' + c.text + M.t('</p><p class="p-death">الوفاة: ', '</p><p class="p-death">Mort : ') + c.death + '</p></article>';
     }).join('') + '</div></section>';
   }).join('');
+  M.$$('.person').forEach(function (c) { var r = document.createElement('div'); r.className = 'row'; c.appendChild(r); M.voice.attach(r, M.$('p:not([class])', c), { lang: M.fr ? 'fr' : 'ar', label: M.t('استمع (صوت آلي)', 'Écouter (voix automatique)') }); });
   M.$('#q').oninput = function () {
     var k = M.normName(this.value), n = 0;
     M.$$('.person').forEach(function (e) { var on = !k || M.normName(e.textContent).indexOf(k) > -1; e.hidden = !on; n += on; });

@@ -129,7 +129,7 @@
 @media (max-width: 480px) { .qz-o { grid-template-columns: 1fr; } .turns { flex-direction: column; text-align: center; } .starters { grid-template-columns: 1fr; } .p-verse { padding-inline: 16px; } }
 
 /* --- Écoute des hadiths --- */
-.hadith .row { flex-wrap: wrap; } .h-play[aria-pressed=true] { background: var(--teal); border-color: var(--teal); color: #fff; } .h-play.wait { opacity: .7; } .hadith.reading .hadith-t { color: var(--teal-deep); }
+.hadith .row, .dhikr .row, .saved .row { flex-wrap: wrap; } .h-play[aria-pressed=true] { background: var(--teal); border-color: var(--teal); color: #fff; } .h-play.wait { opacity: .7; }
 .h-bar { flex: 1 1 90px; max-width: 220px; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; } .h-bar[hidden] { display: none; } .h-bar i { display: block; height: 100%; width: 0; background: var(--gold); }
 .map { direction: ltr; } #today span { text-align: center; }
 @media (max-width: 1000px) { .qibla { width: auto !important; min-width: 0; max-width: 300px; margin-inline: auto !important; justify-self: center; } }
@@ -138,3 +138,8 @@
 @media (max-width: 600px) { .table-box tr > :nth-child(2) { display: none; } .table-box th, .table-box td { padding-inline: 3px !important; font-size: .88rem; } }
 @media (max-width: 600px) { .h-bar { order: 9; flex-basis: 100%; max-width: none; } }
 .scene-b.still * { animation-play-state: paused !important; } .scene-b, .story { overflow-anchor: none; }
+
+/* --- Voix et texte liés, sur toutes les pages --- */
+.live .w { color: var(--muted); } .live .w.past { color: var(--teal-deep); } .live .w.on { background: var(--gold); color: #241a00; box-shadow: 0 0 0 3px var(--gold); }
+.st-row, .rite-s, .rite-d .row, .person .row, .ex-r { margin-block: 8px 12px; } .row:empty { display: none; } .ex-r { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dh-head { flex-wrap: wrap; }

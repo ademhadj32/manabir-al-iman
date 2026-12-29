@@ -9,7 +9,7 @@
   function save() {
     try {
       if (!st) return sessionStorage.removeItem('manabir.player');
-      sessionStorage.setItem('manabir.player', JSON.stringify({ surah: st.surah, ayah: st.ayah, t: audio.currentTime, playing: !audio.paused }));
+      sessionStorage.setItem('manabir.player', JSON.stringify({ surah: st.surah, ayah: st.ayah, t: audio.currentTime, playing: !audio.paused, only: st.only }));
     } catch (e) { /* non bloquant */ }
   }
   function emit() { document.dispatchEvent(new CustomEvent('player', { detail: M.player.state() })); }
@@ -36,6 +36,7 @@
     if (a === st.ayah + 1 && !audio.paused && !audio.seeking) {
       var rep = M.store.get('repeat', 1);
       if (rep === 0 || ++loops < rep) { audio.currentTime = tm.v[st.ayah - 1][0] / 1000; return; }
+      if (st.only) return M.player.close(); /* verset isolé : on ne continue pas sans son texte */
     }
     var w = wordAt(a, ms), changed = a !== st.ayah;
     if (changed) { loops = 0; st.ayah = a; paint(); }
@@ -87,11 +88,11 @@
     var id = ++job, rid = M.reciter().id;
     build();
     if (st && tm && st.surah === surah && st.reciter === rid) {
-      seekTo(ayah || 1, w); sync(); paint(); emit(); if (!opt.paused) play();
+      st.only = !!opt.only; seekTo(ayah || 1, w); sync(); paint(); emit(); if (!opt.paused) play();
       return;
     }
     audio.pause(); tm = null; word = 0; pending = true; /* tant que le fichier n'est pas placé au bon verset */
-    st = { surah: surah, ayah: ayah || 1, reciter: rid };
+    st = { surah: surah, ayah: ayah || 1, reciter: rid, only: !!opt.only };
     bar.classList.add('busy'); paint(); emit();
     M.api.timings(rid, surah).then(function (t) {
       if (id !== job) return;
@@ -130,6 +131,7 @@
   audio.addEventListener('ended', function () {
     var rep = M.store.get('repeat', 1);
     if (st && tm && (rep === 0 || ++loops < rep)) { var keep = loops; seekTo(st.ayah); loops = keep; play(); return; }
+    if (st && st.only) return M.player.close();
     nextSurah();
   });
   audio.addEventListener('play', function () { if (!raf) raf = requestAnimationFrame(loop); });
@@ -151,7 +153,7 @@
   window.addEventListener('pagehide', function () { if (st) save(); });
 
   M.player = {
-    play: function (surah, ayah, w) { open(surah, ayah || 1, w || 0); },
+    play: function (surah, ayah, w, only) { open(surah, ayah || 1, w || 0, { only: only }); },
     toggle: function () { if (st && tm) audio.paused ? play() : audio.pause(); },
     pause: function () { audio.pause(); },
     close: function () {
@@ -161,13 +163,13 @@
     },
     setReciter: function (id) {
       M.store.set('reciter', +id);
-      if (st) { var a = st.ayah, p = audio.paused; open(st.surah, a, 0, { paused: p }); }
+      if (st) { var a = st.ayah, p = audio.paused; open(st.surah, a, 0, { paused: p, only: st.only }); }
     },
     state: function () { return st ? { surah: st.surah, ayah: st.ayah, word: word, playing: !audio.paused, time: audio.currentTime } : null; },
     restore: function () {
       try {
         var s = JSON.parse(sessionStorage.getItem('manabir.player'));
-        if (s && s.surah) open(s.surah, s.ayah || 1, 0, { t: s.t, paused: !s.playing });
+        if (s && s.surah) open(s.surah, s.ayah || 1, 0, { t: s.t, paused: !s.playing, only: s.only });
       } catch (e) { /* rien à reprendre */ }
     }
   };

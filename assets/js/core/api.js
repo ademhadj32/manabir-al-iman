@@ -71,6 +71,12 @@
   function fixesOf(reciter) {
     return fixes[reciter] || (fixes[reciter] = fetchJson(self.replace(/js\/core\/api\.js/, 'data/temps-' + reciter + '.json')).catch(function () { delete fixes[reciter]; return {}; }));
   }
+  /* Minutage des hadiths et des adhkar -> {numéro: "mot centième mot centième …"} */
+  var marks = {};
+  function marksOf(type) {
+    var f = type === 'dhikr' ? 'voix-adhkar' : 'voix-hadiths';
+    return marks[f] || (marks[f] = fetchJson(self.replace(/js\/core\/api\.js/, 'data/' + f + '.json')).catch(function (e) { delete marks[f]; throw e; }));
+  }
   function mend(t, fix) {
     if (!fix) return t;
     return { url: t.url, v: t.v.map(function (v, i) {
@@ -80,6 +86,7 @@
   }
 
   M.api = {
+    marks: marksOf,
     splitWords: splitWords,
     stripBasmala: stripBasmala,
     /* Texte découpé en mots (même découpage que le minutage audio), tafsir et traductions

@@ -57,3 +57,7 @@ Dans le dépôt : Settings, Pages, Deploy from a branch, `main`, `/ (root)`.
 ## Le jaune mot par mot
 
 Le minutage vient de Quran.com. `assets/data/temps-<récitateur>.json` corrige les mots que cette source oublie ou date mal, à partir de l'autre minutage publié par Quran.com ; quelques mots sans aucune donnée sont estimés entre leurs voisins.
+
+## Voix et texte liés partout
+
+`assets/js/core/voice.js` éclaire le mot prononcé et place la voix sur le mot cliqué (hadiths, adhkar, récits, versets isolés). `assets/data/voix-adhkar.json` et `voix-hadiths.json` donnent le début de chaque mot en centièmes de seconde ; ces temps ont été calculés à partir des enregistrements de hisnmuslim.com et d'archive.org. Les textes sans enregistrement utilisent la voix de l'appareil.

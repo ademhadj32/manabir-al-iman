@@ -19,10 +19,11 @@
     var V = M.videos.prophets, v = V[M.fr ? 'fr' : 'ar'][p.id], other = M.fr && !v ? V.ar[p.id] : null;
     M.$('#scene').innerHTML = M.scene(p.id) + '<div class="sc-t"><h2 tabindex="-1">' + p.name + '</h2><p>' + p.people + '</p></div>';
     M.$('#sc-cap').textContent = M.sceneText(p.id);
-    box.innerHTML = '<div class="st-main"><p class="st-text">' + p.text + '</p><div class="p-verse"></div>' +
+    box.innerHTML = '<div class="st-main"><p class="st-text">' + p.text + '</p><div class="row st-row"></div><div class="p-verse"></div>' +
       '<p class="p-refs"><span>' + M.t('اقرأ قصته في القرآن:', 'Son histoire dans le Coran :') + '</span>' + p.refs.map(function (r) { return '<a href="' + M.surahUrl(r[0], r[1]) + '">' + M.surahs[r[0] - 1].name + ' ' + r[1] + '</a>'; }).join('') + '</p></div>' +
       '<aside>' + (v ? M.video(v[0], v[1], v[2]) : other ? M.video(other[0], 'Vidéo en arabe : ' + p.name, 'Cheikh Nabil Al-Awadi') : '') + '</aside>' +
       '<nav class="pn"><a class="btn" href="#' + prev.id + '">' + M.t('السابق: ', 'Précédent : ') + first(prev) + '</a><a class="btn btn-main" href="#' + next.id + '">' + M.t('التالي: ', 'Suivant : ') + first(next) + '</a></nav>';
+    M.voice.stop(); M.voice.attach(M.$('.st-row', box), M.$('.st-text', box), { lang: M.fr ? 'fr' : 'ar', label: M.t('استمع إلى القصة (صوت آلي)', 'Écouter le récit (voix automatique)') });
     M.$$('a', rail).forEach(function (a, n) { n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
     var on = M.$('[aria-current]', rail); rail.scrollTo({ left: on.offsetLeft - rail.clientWidth / 2 + on.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' });
     if (scroll) show(id);
@@ -30,8 +31,7 @@
     M.loading(vb, M.t('جارٍ تحميل الآية', 'Chargement du verset'));
     M.api.ayah(k[0], k[1]).then(function (r) {
       if (id !== job) return;
-      vb.innerHTML = '<p class="q">' + r.text + ' <span class="mark">\u06dd' + M.arDigits(k[1]) + '</span></p>' + (M.fr ? '<p class="taf-line">' + M.esc(r.fr) + '</p>' : '') + '<div class="row"><span class="ref">' + M.t('سورة ', 'Sourate ') + M.surahs[k[0] - 1].name + M.t('، الآية ', ', verset ') + k[1] + '</span><button class="btn">' + M.icon('play') + M.t('استمع', 'Écouter') + '</button></div>';
-      M.$('button', vb).onclick = function () { M.player.play(k[0], k[1]); };
+      vb.innerHTML = M.verse.html(r.text, k[0], k[1]) + (M.fr ? '<p class="taf-line">' + M.esc(r.fr) + '</p>' : '') + '<div class="row"><span class="ref">' + M.t('سورة ', 'Sourate ') + M.surahs[k[0] - 1].name + M.t('، الآية ', ', verset ') + k[1] + '</span>' + M.verse.button(k[0], k[1]) + '</div>';
     }, function () { if (id === job) vb.textContent = ''; });
   }
   function hash(e) { var i = P.findIndex(function (p) { return '#' + p.id === location.hash; }); if (i > -1) open(i, true); else if (!e) open(0); }

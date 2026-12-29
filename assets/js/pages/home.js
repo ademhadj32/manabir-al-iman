@@ -87,9 +87,8 @@
     M.loading(vb);
     M.api.ayah(v[0], v[1]).then(function (r) {
       var ref = M.t('سورة ', 'Sourate ') + M.surahs[v[0] - 1].name + M.t('، الآية ', ', verset ') + v[1];
-      vb.innerHTML = '<p class="q">' + r.text + ' <span class="mark">\u06dd' + M.arDigits(v[1]) + '</span></p><p class="taf-line">' + M.esc(M.fr ? r.fr : r.tafsir) + '</p><div class="row"><span class="ref">' + ref + '</span>' +
-        '<button class="btn" data-v="play">' + M.icon('play') + M.t('استمع</button><a class="btn" href="', 'Écouter</button><a class="btn" href="') + M.surahUrl(v[0], v[1]) + M.t('">اقرأها في سورتها</a><button class="ib" data-v="copy" aria-label="نسخ الآية" title="نسخ">', '">Lire dans la sourate</a><button class="ib" data-v="copy" aria-label="Copier le verset" title="Copier">') + M.icon('copy') + '</button></div>';
-      M.$('[data-v=play]', vb).onclick = function () { M.player.play(v[0], v[1]); };
+      vb.innerHTML = M.verse.html(r.text, v[0], v[1]) + '<p class="taf-line">' + M.esc(M.fr ? r.fr : r.tafsir) + '</p><div class="row"><span class="ref">' + ref + '</span>' +
+        M.verse.button(v[0], v[1]) + '<a class="btn" href="' + M.surahUrl(v[0], v[1]) + M.t('">اقرأها في سورتها</a><button class="ib" data-v="copy" aria-label="نسخ الآية" title="نسخ">', '">Lire dans la sourate</a><button class="ib" data-v="copy" aria-label="Copier le verset" title="Copier">') + M.icon('copy') + '</button></div>';
       M.$('[data-v=copy]', vb).onclick = function () { M.copy('﴿' + r.text + '﴾ [' + ref + ']'); };
     }, function () { M.failed(vb, verse); });
   }
@@ -100,6 +99,7 @@
     M.api.hadiths('nawawi', M.fr ? 'fra' : 'ara').then(function (L) {
       var h = L[nday % L.length];
       hb.innerHTML = '<p class="hadith-t clamp">' + M.esc(M.cleanHadith(h.text)) + M.t('</p><div class="row"><span class="ref">الأربعون النووية، الحديث ', '</p><div class="row"><span class="ref">40 hadiths de Nawawi, hadith ') + h.n + '</span><a class="btn" href="' + M.page('hadith') + '#h' + h.n + M.t('">اقرأ الحديث كاملًا</a></div>', '">Lire le hadith en entier</a></div>');
+      var ht = M.$('.hadith-t', hb), hr = M.$('.row', hb); M.voice.attach(hr, ht, { type: M.fr ? '' : 'hadith', id: h.n, lang: M.fr ? 'fr' : '', label: M.t('استمع', 'Écouter (voix automatique)'), reveal: function () { ht.classList.remove('clamp'); } });
     }, function () { M.failed(hb, hadith); });
   }
   hadith();

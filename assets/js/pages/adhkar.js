@@ -45,13 +45,14 @@
   M.$('#q').oninput = function () { menu(this.value); };
 
   function open(id) {
+    M.voice.stop();
     var ch = M.hisnIndex.find(function (x) { return String(x[0]) === id; }), vid = M.videos.adhkar[id], split = id === 'morning' || id === 'evening';
     if (!ch) return;
     document.title = ch[1] + M.t('، منابر الإيمان', ', Manabir Al-Iman');
     M.loading(body);
     M.api.hisn(split ? 27 : id).then(function (L) {
       L = split ? forTime(L, id) : L.map(function (x) { return { id: x.id, k: x.id, text: x.text, repeat: repeat(x) }; });
-      body.innerHTML = '<div class="dh-head"><h2>' + ch[1] + '</h2><button class="tb" id="reset">' + M.icon('reset') + M.t('ابدأ من جديد</button></div><div class="bar" role="progressbar" aria-label="التقدّم" aria-valuemin="0" aria-valuemax="', 'Recommencer</button></div><div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="') + L.length + '"><i></i></div>' +
+      body.innerHTML = '<div class="dh-head"><h2>' + ch[1] + '</h2><button class="btn h-play" id="all">' + M.icon('play') + '<span>' + M.t('استمع إلى الباب كله', 'Tout écouter') + '</span></button><button class="tb" id="reset">' + M.icon('reset') + M.t('ابدأ من جديد</button></div><div class="bar" role="progressbar" aria-label="التقدّم" aria-valuemin="0" aria-valuemax="', 'Recommencer</button></div><div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="') + L.length + '"><i></i></div>' +
         L.map(function (x) {
           return '<article class="dhikr" data-id="' + x.k + '" data-n="' + x.repeat + '"><p lang="ar" dir="rtl">' + M.esc(clean(x.text)) + '</p>' + (M.fr && M.dhikrFr[x.id] ? '<p class="dh-fr">' + M.dhikrFr[x.id] + '</p>' : '') + '<div class="row"><button class="count"><b></b><span></span></button>' +
             M.t('<button class="ib" data-do="save" aria-label="حفظ الذكر" title="حفظ" aria-pressed="', '<button class="ib" data-do="save" aria-label="Enregistrer cette invocation" title="Enregistrer" aria-pressed="') + M.saved.has('dhikr', x.k) + '">' + M.icon('save') + M.t('</button><button class="ib" data-do="copy" aria-label="نسخ الذكر" title="نسخ">', '</button><button class="ib" data-do="copy" aria-label="Copier cette invocation" title="Copier">') + M.icon('copy') + '</button></div></article>';
@@ -69,6 +70,19 @@
         M.$('.bar', body).setAttribute('aria-valuenow', done);
       }
       paint();
+      /* Écoute : la voix éclaire chaque mot, et un clic sur un mot y place la voix */
+      var cards = M.$$('.dhikr', body), all = false, plays = [];
+      function next(i) { return function () { if (!all) return; for (i++; i < plays.length; i++) if (plays[i]) { cards[i].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return plays[i].start(0); } all = false; }; }
+      cards.forEach(function (c, i) {
+        var x = L[i], row = M.$('.row', c), ar = M.$('[lang=ar]', c), fr = M.$('.dh-fr', c);
+        if (fr) M.voice.attach(row, fr, { lang: 'fr', label: 'Français (voix automatique)' });
+        /* L'enregistrement de ces invocations dit la version du matin */
+        var morning = id === 'evening' && [77, 80, 81, 89, 90].indexOf(x.id) > -1;
+        plays[i] = morning ? M.voice.attach(row, ar, { lang: 'ar', label: M.t('استمع (صوت آلي)', 'Arabe (voix automatique)'), end: next(i) }) : M.voice.attach(row, ar, { type: 'dhikr', id: x.id, label: M.t('استمع', 'Écouter en arabe'), end: next(i) });
+        if (morning && !plays[i]) row.insertAdjacentHTML('afterend', '<p class="note">' + M.t('التسجيل المتوفر لهذا الذكر بصيغة الصباح فقط.', 'Pour cette invocation, seul l\'enregistrement du matin existe.') + '</p>');
+      });
+      body.insertAdjacentHTML('beforeend', '<p class="note">' + M.t('التسجيلات: ', 'Enregistrements : ') + '<a href="https://www.hisnmuslim.com" target="_blank" rel="noopener">hisnmuslim.com</a>.</p>');
+      M.$('#all').onclick = function () { M.voice.stop(); var f = plays.findIndex(Boolean); all = true; if (f > -1) { cards[f].scrollIntoView({ block: 'center' }); plays[f].start(0); } };
       body.onclick = function (e) {
         var a = e.target.closest('.dhikr'), c = counts();
         if (e.target.closest('#reset')) { L.forEach(function (x) { delete c[x.k]; }); M.store.set('counts', c); return paint(); }
