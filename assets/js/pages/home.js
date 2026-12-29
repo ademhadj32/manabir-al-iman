@@ -80,6 +80,10 @@
   var at = M.store.get('book', 0);
   if (at > 1) M.$('#go-read').textContent = M.t('تابع المصحف من الصفحة ', 'Reprendre le mushaf, page ') + at;
 
+  /* Passages à réviser aujourd'hui */
+  var due = M.hifz.due().length;
+  if (due) M.$('#hifz-due').textContent = M.fr ? due + (due > 1 ? ' passages à réviser' : ' passage à réviser') + ' aujourd\'hui.' : 'للمراجعة اليوم: ' + M.hifz.parts(due) + '.';
+
   /* Verset et hadith du jour */
   var A = [[2, 286], [13, 28], [94, 5], [39, 53], [65, 3], [2, 152], [14, 7], [29, 69], [17, 23], [49, 13], [16, 97], [20, 114], [2, 186], [40, 60], [33, 41], [59, 18], [25, 63], [31, 18], [3, 159], [2, 153], [16, 90], [49, 10], [3, 200], [41, 34], [57, 4], [64, 11], [2, 261], [35, 5], [50, 16], [99, 7], [28, 77]];
   var nday = Math.floor(Date.UTC(day.y, day.m - 1, day.d) / 864e5), v = A[nday % A.length], vb = M.$('#verse');

@@ -1,6 +1,10 @@
 /* Traduction des textes fixes des pages : arabe -> français */
 M.pagesFr = {
  "الفهرس": "Index",
+ "حفظ القرآن الكريم": "Mémoriser le Coran",
+ "حفظ القرآن، منابر الإيمان": "Mémoriser le Coran, Manabir Al-Iman",
+ "استمع إلى المقطع مكرّرًا، ثم أخفِ كلماته شيئًا فشيئًا حتى تقرأه من حفظك.": "Écoutez un passage en boucle, puis cachez ses mots peu à peu jusqu'à le réciter de mémoire.",
+ "استمع إلى المقطع مكرّرًا، ثم أخفِ كلماته حتى تقرأه من حفظك.": "Écoutez un passage en boucle, puis cachez ses mots jusqu'à le réciter de mémoire.",
  "فهرس المصحف": "Index du mushaf",
  "إغلاق": "Fermer",
  "السور": "Sourates",

@@ -22,7 +22,7 @@
   };
 
   M.nav = [
-    ['quran', M.t('المصحف', 'Coran')], ['prayer', M.t('مواقيت الصلاة', 'Prières')], ['adhkar', M.t('الأذكار', 'Adhkar')], ['hajj', M.t('الحج والعمرة', 'Hajj et Omra')], ['hadith', M.t('الأحاديث', 'Hadiths')],
+    ['quran', M.t('المصحف', 'Coran')], ['hifz', M.t('الحفظ', 'Mémoriser')], ['prayer', M.t('مواقيت الصلاة', 'Prières')], ['adhkar', M.t('الأذكار', 'Adhkar')], ['hajj', M.t('الحج والعمرة', 'Hajj et Omra')], ['hadith', M.t('الأحاديث', 'Hadiths')],
     ['prophets', M.t('قصص الأنبياء', 'Prophètes')], ['companions', M.t('الصحابة', 'Compagnons')], ['media', M.t('المرئيات', 'Vidéos')]
   ];
 

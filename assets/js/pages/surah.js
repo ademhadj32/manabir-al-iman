@@ -6,7 +6,7 @@
   var O = { mode: M.store.get('mode', 'ayah'), size: M.store.get('size', 32), tafsir: M.store.get('tafsir', false), tr: M.store.get('tr.' + (M.fr ? 'fr' : 'ar'), M.fr ? 'fr' : '') };
 
   M.$('#head').innerHTML = '<div class="sura-head">' + M.star(S.n) + M.t('<div><h1>سورة ', '<div><h1>Sourate ') + S.name + '</h1><p>' + (S.medinan ? M.t('مدنية', 'Médinoise') : M.t('مكية', 'Mecquoise')) + M.t('، ', ', ') + M.ayahCount(S.ayahs) + M.t('، الجزء ', ', juz ') + S.juz + M.t('، الصفحة ', ', page ') + S.page + '</p></div>' +
-    '<div class="sura-act"><button class="btn btn-main" id="listen">' + M.icon('play') + '<span>' + M.t('استمع وتابع النص', 'Écouter et suivre le texte') + '</span></button><a class="btn" href="' + M.page('mushaf') + '?s=' + s + '">' + M.t('افتحها في الكتاب', 'Ouvrir dans le livre') + '</a><button class="btn" id="done"></button></div></div>';
+    '<div class="sura-act"><button class="btn btn-main" id="listen">' + M.icon('play') + '<span>' + M.t('استمع وتابع النص', 'Écouter et suivre le texte') + '</span></button><a class="btn" href="' + M.page('mushaf') + '?s=' + s + '">' + M.t('افتحها في الكتاب', 'Ouvrir dans le livre') + '</a><a class="btn" href="' + M.page('hifz') + '?s=' + s + '">' + M.t('احفظها', 'La mémoriser') + '</a><button class="btn" id="done"></button></div></div>';
   M.$('#reciter').innerHTML = M.reciterOptions();
   M.$('#reciter').onchange = function () { M.player.setReciter(this.value); };
   M.$('#repeat').value = String(M.store.get('repeat', 1));
